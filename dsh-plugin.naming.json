@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "policy": "dsh-plugin-naming/v1",
+  "plugin": {
+    "namespace": "dshx",
+    "name": "agora-council",
+    "coordinate": "dshx/agora-council",
+    "packageName": "dshx-agora-council"
+  },
+  "names": {
+    "pluginNames": ["dshx-agora-council"],
+    "loaderIds": ["dshx-agora-council"],
+    "services": [],
+    "tools": [
+      "agora_consult",
+      "agora_deliberate",
+      "agora_followup",
+      "agora_list_sessions",
+      "agora_get_dossier"
+    ],
+    "commands": ["council"],
+    "skills": [],
+    "skillProviders": [],
+    "events": [],
+    "settingsNamespaces": [],
+    "routes": [
+      { "kind": "exact", "path": "/dshx-agora-council/models" },
+      { "kind": "exact", "path": "/dshx-agora-council/deliberate" },
+      { "kind": "exact", "path": "/dshx-agora-council/stop" },
+      { "kind": "exact", "path": "/dshx-agora-council/sessions" },
+      { "kind": "exact", "path": "/dshx-agora-council/session" },
+      { "kind": "exact", "path": "/dshx-agora-council/pending" },
+      { "kind": "exact", "path": "/dshx-agora-council/cost" }
+    ]
+  }
+}

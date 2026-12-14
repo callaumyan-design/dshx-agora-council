@@ -1,0 +1,83 @@
+{
+  "name": "dshx-agora-council",
+  "version": "1.0.0",
+  "description": "枢机 (Agora Council) for DeepSeek Harness — 多模型独立立论、匿名盲评、多轮红蓝博弈、Borda/Kendall's W 共识裁决与原生 Agent 工具（直接复用 DSH 已配置模型，无需独立应用）",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "cordis",
+    "multi-agent",
+    "council",
+    "decision-making"
+  ],
+  "author": "callaumyan-design",
+  "license": "MIT",
+  "homepage": "https://github.com/callaumyan-design/dshx-agora-council#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/callaumyan-design/dshx-agora-council.git"
+  },
+  "bugs": {
+    "url": "https://github.com/callaumyan-design/dshx-agora-council/issues"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./engine": "./engine.js",
+    "./scoring": "./scoring.js",
+    "./presets": "./presets.js",
+    "./storage": "./storage.js",
+    "./tools": "./tools.js",
+    "./pricing": "./pricing.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "engine.js",
+    "scoring.js",
+    "presets.js",
+    "storage.js",
+    "tools.js",
+    "pricing.js",
+    "cordis.patch.yml",
+    "dsh-plugin.naming.json",
+    "install-profile.mjs",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --import ./test/register-dsh.mjs test/engine-test.mjs && node --import ./test/register-dsh.mjs test/host-test.mjs && node test/client-test.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-sidebar-right",
+        "@deepseek-ai/dsh-client-shortcuts",
+        "@deepseek-ai/dsh-client-ui-commands",
+        "@deepseek-ai/dsh-client-ui-chat",
+        "@deepseek-ai/dsh-client-ui-context-menu"
+      ]
+    },
+    "marketplace": {
+      "profiles": [
+        "web",
+        "desktop"
+      ],
+      "requiresBuildApproval": false,
+      "requiresRestart": true,
+      "manualSteps": false
+    }
+  }
+}
